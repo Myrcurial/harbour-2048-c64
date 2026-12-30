@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=C64 2048
+Comment=Retro 2048 played with the D-pad or keypad
+Icon=harbour-2048-c64
+Exec=sailfish-qml harbour-2048-c64
+X-Nemo-Application-Type=silica-qt5
+
+[X-Sailjail]
+OrganizationName=com.github.myrcurial
+ApplicationName=harbour-2048-c64
+Permissions=Audio
