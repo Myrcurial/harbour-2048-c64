@@ -50,9 +50,12 @@ Item {
 
         function test_new_game_needs_two_presses() {
             set(row([512, 256]))
+            keyClick(Qt.Key_0)              // the old key does nothing now
             keyClick(Qt.Key_0)
             compare(game.cells[0], 512)
-            keyClick(Qt.Key_0)
+            keyClick(Qt.Key_2)
+            compare(game.cells[0], 512)
+            keyClick(Qt.Key_2)
             verify(game.cells.indexOf(512) < 0)
         }
 

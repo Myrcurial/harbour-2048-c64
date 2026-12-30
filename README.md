@@ -19,7 +19,7 @@ Download the `.noarch.rpm` from [Releases](https://github.com/Myrcurial/harbour-
 | --- | --- |
 | D-pad, or 5 / 7 / 8 / 9 | move up / left / down / right |
 | 1 | undo one move |
-| 0, then 0 again | new game |
+| 2, then 2 again | new game |
 | 3 | switch between C64 blue and green phosphor |
 | # | sound on or off |
 | OK | dismiss the win or game over message |
