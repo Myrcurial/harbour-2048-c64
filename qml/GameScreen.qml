@@ -135,7 +135,7 @@ Rectangle {
         case Qt.Key_Down: case Qt.Key_8: direction = "down"; break
         case Qt.Key_Left: case Qt.Key_7: direction = "left"; break
         case Qt.Key_Right: case Qt.Key_9: direction = "right"; break
-        case Qt.Key_1: case Qt.Key_3: case Qt.Key_0: case Qt.Key_NumberSign:
+        case Qt.Key_1: case Qt.Key_2: case Qt.Key_3: case Qt.Key_NumberSign:
         case Qt.Key_Select: case Qt.Key_Return: case Qt.Key_Enter:
             break
         default:
@@ -144,7 +144,7 @@ Rectangle {
         event.accepted = true
         if (event.isAutoRepeat) return
 
-        if (event.key === Qt.Key_0) {
+        if (event.key === Qt.Key_2) {
             askNewGame()
             return
         }
@@ -269,7 +269,7 @@ Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
                             horizontalAlignment: Text.AlignHCenter
                             lineHeight: 1.6
-                            text: screen.confirmNew ? "PRESS 0 AGAIN"
+                            text: screen.confirmNew ? "PRESS 2 AGAIN"
                                 : screen.over ? "OK=NEW GAME\n1=UNDO" : "OK=KEEP GOING"
                             font.pixelSize: 14
                         }
@@ -295,7 +295,7 @@ Rectangle {
                     anchors.right: parent.right
                     horizontalAlignment: Text.AlignRight
                     lineHeight: 1.7
-                    text: "1 UNDO    0 NEW GAME\n3 COLOUR  # " + (screen.muted ? "SOUND OFF" : "SOUND ON ")
+                    text: "1 UNDO    2 NEW GAME\n3 COLOUR  # " + (screen.muted ? "SOUND ON " : "SOUND OFF")
                     font.pixelSize: 12
                 }
             }
