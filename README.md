@@ -8,6 +8,8 @@
 
 ## Install on the phone
 
+Download the `.noarch.rpm` from [Releases](https://github.com/Myrcurial/harbour-2048-c64/releases).
+
 1. Settings -> Untrusted software -> allow.
 2. Copy the `.noarch.rpm` to the phone and open it.
 
@@ -27,3 +29,9 @@
 - `./build.sh` builds the RPM into `dist/` (needs `rpmbuild`)
 - `./tests/run.sh` checks the game rules and the keys (node and Qt 5)
 - `node tools/make-assets.js` regenerates sounds and icons
+
+## License
+
+[MIT](LICENSE). The bundled Press Start 2P font is under the SIL Open Font License, see [qml/fonts/OFL.txt](qml/fonts/OFL.txt).
+
+When the version changes, update both the spec and `X-CallRack-Version` in the desktop file (version-release, e.g. 1.0.1-1).

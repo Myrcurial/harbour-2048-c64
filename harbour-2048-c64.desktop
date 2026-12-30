@@ -5,6 +5,7 @@ Comment=Retro 2048 played with the D-pad or keypad
 Icon=harbour-2048-c64
 Exec=sailfish-qml harbour-2048-c64
 X-Nemo-Application-Type=silica-qt5
+X-CallRack-Version=1.0.1-1
 
 [X-Sailjail]
 OrganizationName=com.github.myrcurial
