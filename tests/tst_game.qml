@@ -20,6 +20,7 @@ Item {
         }
         function set(cells) {
             game.restore(JSON.stringify({ cells: cells }))
+            game.arcadeMode = "playing"
             game.forceActiveFocus()
         }
 
@@ -75,6 +76,40 @@ Item {
             verify(!game.over)
         }
 
+        function test_coin_start_high_scores_and_initials() {
+            game.arcadeMode = "splash"
+            game.highScores = []
+            keyClick(Qt.Key_Left)
+            compare(game.arcadeMode, "splash")
+            keyClick(Qt.Key_6)
+            compare(game.arcadeMode, "ready")
+            keyClick(Qt.Key_Left)
+            compare(game.arcadeMode, "playing")
+            keyClick(Qt.Key_4)
+            compare(game.arcadeMode, "highscores")
+            keyClick(Qt.Key_4)
+            compare(game.arcadeMode, "playing")
+            var boardBeforeCredit = game.cells.slice(0)
+            keyClick(Qt.Key_6)
+            compare(game.arcadeMode, "playing")
+            compare(game.credits, 1)
+            compare(game.cells, boardBeforeCredit)
+
+            var storedScores = ""
+            var scoreCatcher = function (json) { storedScores = json }
+            game.scoresSave.connect(scoreCatcher)
+            game.beginScoreEntry(100)
+            keyClick(Qt.Key_9)
+            keyClick(Qt.Key_5)
+            keyClick(Qt.Key_5)
+            keyClick(Qt.Key_5)
+            compare(game.highScores.length, 1)
+            compare(game.highScores[0].initials, "BAA")
+            compare(game.highScores[0].score, 100)
+            compare(JSON.parse(storedScores)[0].score, 100)
+            game.scoresSave.disconnect(scoreCatcher)
+        }
+
         function test_toggles_are_saved() {
             var saved = ""
             var catcher = function (s) { saved = s }
@@ -94,12 +129,17 @@ Item {
             for (var name in shots) {
                 game.restore(JSON.stringify({ cells: [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 0, 2],
                                               score: 123456, best: 234567, phosphor: shots[name] }))
+                game.arcadeMode = "playing"
                 wait(150)
                 var done = false
                 var file = "shot-" + name + ".png"
                 game.grabToImage(function (result) { done = result.saveToFile(file) })
                 tryVerify(function () { return done })
             }
+            game.arcadeMode = "attract"
+            var attractDone = false
+            game.grabToImage(function (result) { attractDone = result.saveToFile("shot-attract.png") })
+            tryVerify(function () { return attractDone })
         }
     }
 }
